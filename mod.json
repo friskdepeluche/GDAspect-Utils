@@ -1,0 +1,35 @@
+{
+	"geode": "5.9.0",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081"
+	},
+	"id": "frisk-de-peluche.gdps-utils",
+	"name": "GDPS Utils",
+	"version": "v1.0.0",
+	"developer": "Frisk de Peluche",
+	"description": "Mod principal de GDAspect GDPS!",
+	"dependencies": {
+		"geode.node-ids": {
+			"version": ">=v1.23.3",
+			"required": true
+		}
+	},
+	"resources": {
+		"sprites": ["res/*.png"]
+	},
+	"settings": {
+		"debug-title": {
+			"name": "Debug",
+			"type": "title"
+		},
+		"show-debug": {
+			"name": "Imprimir respuestas.",
+			"description": "Imprime las respuestas del servidor en la consola.",
+			"type": "bool",
+			"default": false
+		}
+	}
+}
