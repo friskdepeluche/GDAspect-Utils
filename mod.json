@@ -6,16 +6,20 @@
 		"mac": "2.2081",
 		"ios": "2.2081"
 	},
-	"id": "frisk-de-peluche.gdps-utils",
-	"name": "GDPS Utils",
+	"id": "frisk-de-peluche.gdaspect-utils",
+	"name": "GDAspect Utils",
 	"version": "v1.0.0",
-	"developer": "Frisk de Peluche",
+	"developer": "Plushie Frisk",
 	"description": "Mod principal de GDAspect GDPS!",
 	"dependencies": {
 		"geode.node-ids": {
 			"version": ">=v1.23.3",
 			"required": true
 		}
+	},
+	"links": {
+		"source": "https://github.com/friskdepeluche/GDAspect-Utils",
+		"community": "https://discord.gg/aspectgdps"
 	},
 	"resources": {
 		"sprites": ["res/*.png"]
