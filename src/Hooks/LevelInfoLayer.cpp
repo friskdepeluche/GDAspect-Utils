@@ -9,6 +9,7 @@
 #include "ccTypes.h"
 #include <Geode/Geode.hpp>
 #include <Geode/binding/CCMenuItemSpriteExtra.hpp>
+#include <Geode/binding/Dropdown.hpp>
 #include <Geode/binding/GJAccountManager.hpp>
 #include <Geode/binding/GameManager.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
@@ -107,7 +108,9 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
             }
                 
             auto deleteServerBtn = rightSideMenu->getChildByID("delete-server-button");
-            deleteServerBtn->removeFromParentAndCleanup(false);
+            if(deleteServerBtn) {
+                deleteServerBtn->removeFromParentAndCleanup(false);   
+            }
             
             if(m_level->m_stars < 1) {
                 auto rateBtn = rightSideMenu->getChildByID("rate-button");
@@ -125,7 +128,7 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
                 
 
                 rightSideMenu->addChild(rateBtn);
-                rightSideMenu->addChild(deleteServerBtn);
+                if(deleteServerBtn) rightSideMenu->addChild(deleteServerBtn);
                 rightSideMenu->updateLayout();
             } else if (m_level->m_stars >= 10) {
                 auto demonBtn = rightSideMenu->getChildByID("rate-button");
@@ -138,7 +141,7 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
                 rateBtn->setID("dev-rate-button"_spr);
                 rightSideMenu->addChild(rateBtn);
                 rightSideMenu->addChild(demonBtn);
-                rightSideMenu->addChild(deleteServerBtn);
+                 if(deleteServerBtn)rightSideMenu->addChild(deleteServerBtn);
                 rightSideMenu->updateLayout();
             } else {
                 auto rateBtn = CCMenuItemSpriteExtra::create(
@@ -148,7 +151,7 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
                 );
                 rateBtn->setID("rate-button"_spr);
                 rightSideMenu->addChild(rateBtn);
-                rightSideMenu->addChild(deleteServerBtn);
+                if(deleteServerBtn) rightSideMenu->addChild(deleteServerBtn);
                 rightSideMenu->updateLayout();
             }
             auto featureBtn = CCMenuItemSpriteExtra::create(
@@ -176,9 +179,6 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
             sendWebhook->setID("send-webhook"_spr);
             randomAhhMenu->addChild(sendWebhook);
         }
-
-        
-        
 
          return true;
      }
