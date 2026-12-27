@@ -11,7 +11,7 @@ private:
 
     Ref<cue::ListNode> makeListNode();
 
-        Ref<cue::ListNode> m_listNode;
+    Ref<cue::ListNode> m_listNode;
     LoadingSpinner* m_spinner = nullptr;
     Scrollbar* m_scrollbar = nullptr;
 

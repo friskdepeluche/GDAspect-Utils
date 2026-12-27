@@ -11,13 +11,12 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 # Set up the mod binary
 add_library(${PROJECT_NAME} SHARED ${SOURCES}
     src/Hooks/LevelInfoLayer.cpp
-    src/Popups/DevRatePopup.hpp
-    src/Popups/DevRatePopup.cpp
-    src/Popups/FeatureLevelPopup.hpp
-    src/Popups/FeatureLevelPopup.cpp
+    src/ui/Popups/DevRatePopup.hpp
+    src/ui/Popups/DevRatePopup.cpp
+    src/ui/Popups/FeatureLevelPopup.hpp
+    src/ui/Popups/FeatureLevelPopup.cpp
     src/Managers/SettingsManager.hpp
     src/Managers/SettingsManager.cpp
-    src/Hooks/LevelCell.cpp
     src/Hooks/AccountBanPopup.cpp)
 
 if (NOT DEFINED ENV{GEODE_SDK})

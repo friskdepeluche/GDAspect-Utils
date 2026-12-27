@@ -22,7 +22,7 @@
 		"community": "https://discord.gg/aspectgdps"
 	},
 	"resources": {
-		"sprites": ["res/*.png"]
+		"sprites": ["resources/*.png"]
 	},
 	"settings": {
 		"debug-title": {
