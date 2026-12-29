@@ -220,4 +220,8 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
             }
         );
      }
+
+     void onLevelStatus(CCObject*) {
+
+     };
 };
