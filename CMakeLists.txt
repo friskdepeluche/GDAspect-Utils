@@ -17,7 +17,10 @@ add_library(${PROJECT_NAME} SHARED ${SOURCES}
     src/ui/Popups/FeatureLevelPopup.cpp
     src/Managers/SettingsManager.hpp
     src/Managers/SettingsManager.cpp
-    src/Hooks/AccountBanPopup.cpp)
+    src/Hooks/AccountBanPopup.cpp
+    src/incl/gdaspect.hpp
+    src/incl/gdaspect.cpp
+    src/Hooks/SupportLayer.cpp)
 
 if (NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable to point to Geode")
