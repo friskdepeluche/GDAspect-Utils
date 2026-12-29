@@ -12,7 +12,7 @@
 #include "Geode/ui/Popup.hpp"
 #include "Geode/utils/web.hpp"
 #include "ccTypes.h"
-#include "../Managers/SettingsManager.hpp"
+#include "../../Managers/SettingsManager.hpp"
 #include "FeatureStatsPopup.hpp"
 
 bool FeatureLevelPopup::init(int levelID) {

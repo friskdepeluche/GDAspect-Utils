@@ -17,7 +17,7 @@ protected:
     };
     bool init(int levelID);
 
-    bool fastMenu = GameManager::sharedState()->getGameVariable("0169");
+    bool fastMenu = GameManager::sharedState()->getGameVariable("0168");
 
     int m_levelID = 0;
 
