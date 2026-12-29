@@ -16,7 +16,7 @@ private:
 
     bool verifyCoins = false;
 
-    bool fastMenu = GameManager::sharedState()->getGameVariable("0169");
+    bool fastMenu = GameManager::sharedState()->getGameVariable("0168");
 
     CCMenuItemSpriteExtra* m_coinsButton = nullptr;
     ButtonSprite* m_submitSpr = nullptr;

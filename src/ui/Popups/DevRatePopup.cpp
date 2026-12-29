@@ -10,7 +10,7 @@
 #include "Geode/ui/Layout.hpp"
 #include "ccTypes.h"
 #include <Geode/utils/web.hpp>
-#include "../Managers/SettingsManager.hpp"
+#include "../../Managers/SettingsManager.hpp"
 
 struct Fields {
     TaskHolder<web::WebResponse> m_listener;
