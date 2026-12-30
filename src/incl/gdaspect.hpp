@@ -10,10 +10,12 @@ namespace gdaspect {
 
     std::string getUserRoleName(int roleID, bool startWithCase);
 
+    // These functions cover
+
     bool isUserDemonAdmin();
     bool isUserHelper();
     bool isUserAdmin();
     bool isUserCoOwner();
-    bool isUserGPT(); // Ask the GDPS owner what is this role
+    bool isUserGPT();
     bool isUserOwner();
 }

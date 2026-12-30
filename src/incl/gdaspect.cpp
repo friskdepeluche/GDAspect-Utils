@@ -37,36 +37,36 @@ namespace gdaspect {
     bool isUserDemonAdmin() {
         int role = Mod::get()->getSavedValue<int>("User-Role", 0);
 
-        return (role == 1);
+        return (role >= 1);
     }
 
     bool isUserHelper() {
         int role = Mod::get()->getSavedValue<int>("User-Role", 0);
 
-        return (role == 2);
+        return (role >= 2);
     }
 
     bool isUserAdmin() {
         int role = Mod::get()->getSavedValue<int>("User-Role", 0);
 
-        return (role == 3);
+        return (role >= 3);
     }
 
     bool isUserCoOwner() {
         int role = Mod::get()->getSavedValue<int>("User-Role", 0);
 
-        return (role == 4);
+        return (role >= 4);
     }
 
     bool isUserGPT() {
         int role = Mod::get()->getSavedValue<int>("User-Role", 0);
 
-        return (role == 5);
+        return (role >= 5);
     }
 
     bool isUserOwner() {
         int role = Mod::get()->getSavedValue<int>("User-Role", 0);
 
-        return (role == 6);
+        return (role >= 6);
     }
 }

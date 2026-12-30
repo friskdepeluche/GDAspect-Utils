@@ -1,12 +1,10 @@
 #include "Geode/cocos/CCDirector.h"
 #include "Geode/cocos/cocoa/CCObject.h"
-#include "Geode/cocos/label_nodes/CCLabelBMFont.h"
 #include "Geode/cocos/menu_nodes/CCMenu.h"
 #include "Geode/cocos/sprite_nodes/CCSprite.h"
 #include "Geode/ui/BasedButtonSprite.hpp"
+#include "Geode/ui/Layout.hpp"
 #include "Geode/ui/Popup.hpp"
-#include "Geode/utils/general.hpp"
-#include "ccTypes.h"
 #include <Geode/Geode.hpp>
 #include <Geode/binding/CCMenuItemSpriteExtra.hpp>
 #include <Geode/binding/Dropdown.hpp>
@@ -18,11 +16,12 @@
 #include <fmt/format.h>
 #include "../ui/Popups/DevRatePopup.hpp"
 #include "../ui/Popups/FeatureLevelPopup.hpp"
+#include "../ui/Popups/LevelStatusPopup.hpp"
 #include "../Managers/SettingsManager.hpp"
 
 using namespace geode::prelude;
 
-class $modify(myLevelInfoLayer, LevelInfoLayer) {
+class $modify(AspectLevelInfoLayer, LevelInfoLayer) {
     struct Fields {
         TaskHolder<web::WebResponse> m_listener;
     };
@@ -41,72 +40,6 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
          auto am = GJAccountManager::sharedState();
 
          if(GameManager::sharedState()->m_hasRP >= 1 && GameManager::sharedState()->m_hasRP < 3)  {
-
-            if(m_level->m_stars < 1) {
-                std::string startStr = fmt::format("r: 0\nmin: 0\nmax: 0\navg: -1.$\nnoMin: -1.$\nnoMax: -1.$\nmid: -1.$\nreq: {}", m_level->m_starsRequested);
-
-                auto votesLabel = CCLabelBMFont::create(startStr.c_str(), "bigFont.fnt");
-                votesLabel->setPosition({this->getScaledContentSize().width / 2 - 214.f, this->getScaledContentSize().height / 2 + 75.f});
-                votesLabel->setAnchorPoint({0.f, 1.f});
-                votesLabel->setScale(0.350f);
-                votesLabel->setID("votes-label"_spr);
-
-                votesLabel->setAlignment(CCTextAlignment::kCCTextAlignmentLeft);
-                this->addChild(votesLabel);
-
-                auto req = web::WebRequest();
-
-                req.header("Content-Type", "application/x-www-form-urlencoded");
-
-                std::string postData = fmt::format("accountID={}&gjp2={}&levelID={}", am->m_accountID, am->m_GJP2, m_level->m_levelID);
-
-                req.bodyString(postData);
-
-                m_fields->m_listener.spawn(
-                    req.post("https://gdaspect.ps.fhgdps.com/getGJLevelVotes.php"),
-                    [this, votesLabel](web::WebResponse res) {
-                        if(res.ok()) {
-                            std::string resEcho = res.string().unwrapOr("Error!");
-
-                            std::vector<std::string> resSplit = string::split(resEcho, "/");
-
-                            if(resSplit.size() >= 7) {
-                                float r = numFromString<float>(resSplit[0]).unwrapOr(-1);
-                                float min = numFromString<float>(resSplit[1]).unwrapOr(-1);
-                                float max = numFromString<float>(resSplit[2]).unwrapOr(-1);
-                                float avg = numFromString<float>(resSplit[3]).unwrapOr(-1);
-                                float noMin = numFromString<float>(resSplit[4]).unwrapOr(-1);
-                                float noMax = numFromString<float>(resSplit[5]).unwrapOr(-1);
-                                float mid = numFromString<float>(resSplit[6]).unwrapOr(-1);
-                                float modStars = 0;
-                                float modFeature = 0;
-                                float modSender = 0;
-
-                                if(resSplit.size() >= 10) {
-                                    modStars = numFromString<float>(resSplit[7]).unwrapOr(-1);
-                                    modFeature = numFromString<float>(resSplit[8]).unwrapOr(-1);
-                                    modSender = numFromString<float>(resSplit[9]).unwrapOr(-1);
-                                }
-
-                                std::string modSent = modStars > 0 ? fmt::format("--\n{} - {} - {}", modStars, modFeature, modSender) : "";
-                                std::string newString = fmt::format("r: {}\nmin: {}\nmax: {}\navg: {}\nnoMin: {}\nnoMax: {}\nmid: {}\nreq: {}\n{}", r, min, max, avg, noMin, noMax, mid, m_level->m_starsRequested, modSent);
-
-                                votesLabel->setString(newString.c_str());
-
-                            } else {
-                                log::warn("Server incomplete or error: {}", resEcho);
-                            }
-
-                            if(!SettingsManager::disableDebugRes) {
-                                log::info("Response: {}", res.string().unwrapOr("Error!"));
-                            }
-                        } else {
-                            log::error("Error! Code: {}", res.code());
-                        }
-                    }
-                );
-            }
-                
             auto deleteServerBtn = rightSideMenu->getChildByID("delete-server-button");
             if(deleteServerBtn) {
                 deleteServerBtn->removeFromParentAndCleanup(false);   
@@ -118,7 +51,7 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
                     auto newRateBtn = CCMenuItemSpriteExtra::create(
                     CCSprite::createWithSpriteFrameName("GJ_starBtn_001.png"),
                     this,
-                    menu_selector(myLevelInfoLayer::onDevRate)
+                    menu_selector(AspectLevelInfoLayer::onDevRate)
                     );
                     
                     rateBtn = newRateBtn;
@@ -135,7 +68,7 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
                     auto rateBtn = CCMenuItemSpriteExtra::create(
                         CCSprite::createWithSpriteFrameName("GJ_starBtn_001.png"),
                         this,
-                        menu_selector(myLevelInfoLayer::onDevRate)
+                        menu_selector(AspectLevelInfoLayer::onDevRate)
                     );
                     rateBtn->setID("dev-rate-button"_spr);
                     rightSideMenu->addChild(rateBtn);
@@ -147,7 +80,7 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
                 auto rateBtn = CCMenuItemSpriteExtra::create(
                     CCSprite::createWithSpriteFrameName("GJ_starBtn_001.png"),
                     this,
-                    menu_selector(myLevelInfoLayer::onDevRate)
+                    menu_selector(AspectLevelInfoLayer::onDevRate)
                 );
                 rateBtn->setID("rate-button"_spr);
                 rightSideMenu->addChild(rateBtn);
@@ -157,7 +90,7 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
             auto featureBtn = CCMenuItemSpriteExtra::create(
                 CCSprite::createWithSpriteFrameName("GJ_starBtnMod_001.png"),
                 this,
-                menu_selector(myLevelInfoLayer::onFeature)
+                menu_selector(AspectLevelInfoLayer::onFeature)
             );
             featureBtn->setColor({74, 242, 250});
             featureBtn->setID("feature-button"_spr);
@@ -173,17 +106,39 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
             auto sendWebhook = CCMenuItemSpriteExtra::create(
                 sendWebhookSpr,
                 this,
-                menu_selector(myLevelInfoLayer::onSendWebhook)
+                menu_selector(AspectLevelInfoLayer::onSendWebhook)
             );
             sendWebhook->setPosition({CCDirector::get()->getWinSize().width / 2 - 185.f, CCDirector::get()->getWinSize().height / 2 - 70.f});
             sendWebhook->setID("send-webhook"_spr);
             randomAhhMenu->addChild(sendWebhook);
         }
 
+        auto levelName = this->getChildByID("title-label");
+
+        if(!levelName) return true;
+
+        auto infoBtnMenu = CCMenu::create();
+        infoBtnMenu->setContentSize({levelName->getScaledContentSize().width + 45.f, levelName->getScaledContentSize().height - 1.f});
+        infoBtnMenu->setLayout(RowLayout::create()->setAxisAlignment(AxisAlignment::Start));
+        infoBtnMenu->setPosition({levelName->getPositionX(), levelName->getPositionY()});
+        this->addChild(infoBtnMenu);
+
+        auto infoSpr = CCSprite::createWithSpriteFrameName("GJ_infoIcon_001.png");
+        infoSpr->setScale(0.575f);
+
+        auto statusBtn = CCMenuItemSpriteExtra::create(
+            infoSpr,
+            this,
+            menu_selector(AspectLevelInfoLayer::onLevelStatus)
+        );
+        statusBtn->setID("level-status-button"_spr);
+        infoBtnMenu->addChild(statusBtn);
+        infoBtnMenu->updateLayout();
+
          return true;
      }
      void onDevRate(CCObject*) {
-        DevRatePopupComplex::create(m_level->m_levelID, m_level->isPlatformer())->show();
+        DevRatePopup::create(m_level->m_levelID, m_level->isPlatformer())->show();
      }
 
      void onFeature(CCObject*) {
@@ -222,6 +177,6 @@ class $modify(myLevelInfoLayer, LevelInfoLayer) {
      }
 
      void onLevelStatus(CCObject*) {
-
+        LevelStatusPopup::create(m_level->m_levelID)->show();
      };
 };

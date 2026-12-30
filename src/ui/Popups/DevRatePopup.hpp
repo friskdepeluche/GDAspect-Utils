@@ -5,7 +5,7 @@
 #include <Geode/binding/CCMenuItemSpriteExtra.hpp>
 using namespace geode::prelude;
 
-class DevRatePopupComplex : public Popup {
+class DevRatePopup : public Popup {
 private:
     async::TaskHolder<web::WebResponse> m_listener;
 
@@ -68,5 +68,5 @@ private:
     void onCancel(CCObject* sender);
     void onSubmit(CCObject* sender);
 public:
-    static DevRatePopupComplex* create(int levelID, bool platformer);
+    static DevRatePopup* create(int levelID, bool platformer);
 };
