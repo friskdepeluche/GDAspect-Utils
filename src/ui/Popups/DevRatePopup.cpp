@@ -8,6 +8,7 @@
 #include "Geode/cocos/sprite_nodes/CCSprite.h"
 #include "Geode/cocos/sprite_nodes/CCSpriteFrameCache.h"
 #include "Geode/ui/Layout.hpp"
+#include "Geode/utils/general.hpp"
 #include "ccTypes.h"
 #include <Geode/utils/web.hpp>
 #include "../../Managers/SettingsManager.hpp"
@@ -16,7 +17,7 @@ struct Fields {
     TaskHolder<web::WebResponse> m_listener;
 };
 
-bool DevRatePopupComplex::init(bool platformer, int LevelId) {
+bool DevRatePopup::init(bool platformer, int LevelId) {
     if(!Popup::init(380.f, 180.f)) return false;
 
     std::string title = fmt::format("Admin: set {}", platformer ? "moons" : "stars");
@@ -33,7 +34,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     auto cancelBtn = CCMenuItemSpriteExtra::create(
         cancelSpr,
         this,
-        menu_selector(DevRatePopupComplex::onCancel)
+        menu_selector(DevRatePopup::onCancel)
     );
     cancelBtn->setID("cancel-button"_spr);
     m_buttonMenu->addChildAtPosition(cancelBtn, Anchor::Bottom, {-60.f, 25.f});
@@ -44,7 +45,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     auto m_submitBtn = CCMenuItemSpriteExtra::create(
         m_submitSpr,
         this,
-        menu_selector(DevRatePopupComplex::onSubmit)
+        menu_selector(DevRatePopup::onSubmit)
     );
     m_submitBtn->setID("submit-button"_spr);
     m_buttonMenu->addChildAtPosition(m_submitBtn, Anchor::Bottom, {60, 25.f});
@@ -55,7 +56,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     m_coinsButton = CCMenuItemSpriteExtra::create(
         coinSprite,
         this,
-        menu_selector(DevRatePopupComplex::toggleCoins)
+        menu_selector(DevRatePopup::toggleCoins)
     );
     m_coinsButton->setColor({60, 60, 60});
     m_coinsButton->setID("toggle-coins-button"_spr);
@@ -76,7 +77,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     zeroBtn = CCMenuItemSpriteExtra::create(
         zeroSpr,
         this,
-        menu_selector(DevRatePopupComplex::zeroSel)
+        menu_selector(DevRatePopup::zeroSel)
     );
     zeroBtn->setID("zero-stars-button");
     m_buttonMenu->addChildAtPosition(zeroBtn, Anchor::TopRight);
@@ -84,7 +85,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     oneBtn = CCMenuItemSpriteExtra::create(
     oneSpr,
     this,
-    menu_selector(DevRatePopupComplex::oneSel)
+    menu_selector(DevRatePopup::oneSel)
     );
     oneBtn->setID("one-stars-button");
     m_buttonMenu->addChildAtPosition(oneBtn, Anchor::Center, {-138.f, 26.f});
@@ -92,7 +93,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     twoBtn = CCMenuItemSpriteExtra::create(
     twoSpr,
     this,
-    menu_selector(DevRatePopupComplex::twoSel)
+    menu_selector(DevRatePopup::twoSel)
     );
     twoBtn->setID("two-stars-button");
     m_buttonMenu->addChildAtPosition(twoBtn, Anchor::Center, {-138.f + 54, 26.f});
@@ -100,7 +101,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     threeBtn = CCMenuItemSpriteExtra::create(
     threeSpr,
     this,
-    menu_selector(DevRatePopupComplex::threeSel)
+    menu_selector(DevRatePopup::threeSel)
     );
     threeBtn->setID("three-stars-button");
     m_buttonMenu->addChildAtPosition(threeBtn, Anchor::Center, {-138.f + 54 * 2, 26.f});
@@ -108,7 +109,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     fourBtn = CCMenuItemSpriteExtra::create(
     fourSpr,
     this,
-    menu_selector(DevRatePopupComplex::fourSel)
+    menu_selector(DevRatePopup::fourSel)
     );
     fourBtn->setID("four-stars-button");
     m_buttonMenu->addChildAtPosition(fourBtn, Anchor::Center, {-138.f + 54 * 3, 26.f});
@@ -116,7 +117,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     fiveBtn = CCMenuItemSpriteExtra::create(
     fiveSpr,
     this,
-    menu_selector(DevRatePopupComplex::fiveSel)
+    menu_selector(DevRatePopup::fiveSel)
     );
     fiveBtn->setID("five-stars-button");
     m_buttonMenu->addChildAtPosition(fiveBtn, Anchor::Center, {-138.f + 54 * 4, 26.f});
@@ -124,7 +125,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     sixBtn = CCMenuItemSpriteExtra::create(
     sixSpr,
     this,
-    menu_selector(DevRatePopupComplex::sixSel)
+    menu_selector(DevRatePopup::sixSel)
     );
     sixBtn->setID("six-stars-button");
     m_buttonMenu->addChildAtPosition(sixBtn, Anchor::Center, {-138.f, -20.f});
@@ -132,7 +133,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     sevenBtn = CCMenuItemSpriteExtra::create(
     sevenSpr,
     this,
-    menu_selector(DevRatePopupComplex::sevenSel)
+    menu_selector(DevRatePopup::sevenSel)
     );
     sevenBtn->setID("seven-stars-button");
     m_buttonMenu->addChildAtPosition(sevenBtn, Anchor::Center, {-138.f + 54, -20.f});
@@ -140,7 +141,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     eightBtn = CCMenuItemSpriteExtra::create(
     eightSpr,
     this,
-    menu_selector(DevRatePopupComplex::eightSel)
+    menu_selector(DevRatePopup::eightSel)
     );
     eightBtn->setID("eight-stars-button");
     m_buttonMenu->addChildAtPosition(eightBtn, Anchor::Center, {-138.f + 54 * 2, -20.f});
@@ -148,7 +149,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     nineBtn = CCMenuItemSpriteExtra::create(
     nineSpr,
     this,
-    menu_selector(DevRatePopupComplex::nineSel)
+    menu_selector(DevRatePopup::nineSel)
     );
     nineBtn->setID("nine-stars-button");
     m_buttonMenu->addChildAtPosition(nineBtn, Anchor::Center, {-138.f + 54 * 3, -20.f});
@@ -156,7 +157,7 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     tenBtn = CCMenuItemSpriteExtra::create(
     tenSpr,
     this,
-    menu_selector(DevRatePopupComplex::tenSel)
+    menu_selector(DevRatePopup::tenSel)
     );
     tenBtn->setID("ten-stars-button");
     m_buttonMenu->addChildAtPosition(tenBtn, Anchor::Center, {-138.f + 54 * 4, -20.f});
@@ -168,8 +169,8 @@ bool DevRatePopupComplex::init(bool platformer, int LevelId) {
     return true;
 }
 
-DevRatePopupComplex* DevRatePopupComplex::create(int levelID, bool platformer) {
-    auto ret = new DevRatePopupComplex();
+DevRatePopup* DevRatePopup::create(int levelID, bool platformer) {
+    auto ret = new DevRatePopup();
 
     if(ret->init(platformer, levelID)) {
         ret->autorelease();
@@ -179,11 +180,11 @@ DevRatePopupComplex* DevRatePopupComplex::create(int levelID, bool platformer) {
     return nullptr;
 }
 
-void DevRatePopupComplex::onCancel(CCObject *sender) {
+void DevRatePopup::onCancel(CCObject *sender) {
     this->onClose(sender);
 }
 
-void DevRatePopupComplex::onSubmit(CCObject *sender) {
+void DevRatePopup::onSubmit(CCObject *sender) {
     if(stars <= -1) {
         return;
     }
@@ -204,19 +205,10 @@ void DevRatePopupComplex::onSubmit(CCObject *sender) {
             if(res.ok()) {
                 std::string srvRes = res.string().unwrapOr("Error!");
 
-                auto scene = CCDirector::get()->getRunningScene();
+                if(numFromString<int>(srvRes).unwrapOr(-1) >= 1) upa->showSuccessMessage("Rating submitted!");
+                else upa->showFailMessage("Failed. Please try again later.");
 
-                for (auto pObj : CCArrayExt<CCObject*>(static_cast<CCScene*>(scene)->getChildren())) {
-                    if(srvRes == "1") {
-                        upa->showSuccessMessage("Rating submitted!");
-                    } else {
-                        upa->showFailMessage("Failed. Please try again later.");
-                    }
-                }
-
-                if(!SettingsManager::disableDebugRes) {
-                    log::info("Response: {}", srvRes);
-                }
+                if(!SettingsManager::disableDebugRes) log::info("Response: {}", srvRes);
                 
             } else {
                 log::error("Web error. Code: {}", res.code());
@@ -228,12 +220,12 @@ void DevRatePopupComplex::onSubmit(CCObject *sender) {
     
 
 }
-void DevRatePopupComplex::toggleCoins(CCObject *) {
+void DevRatePopup::toggleCoins(CCObject *) {
     verifyCoins = !verifyCoins;
     m_coinsButton->setColor(verifyCoins ? ccColor3B{255, 255, 255} : ccColor3B{60, 60, 60});
 }
 
-void DevRatePopupComplex::updateButton(int stars) {
+void DevRatePopup::updateButton(int stars) {
     switch(stars) {
         case 0:
             zeroSpr = ButtonSprite::create("0", 20, true, "bigFont.fnt", "GJ_button_01.png", 30, 0.5f);
@@ -516,7 +508,7 @@ void DevRatePopupComplex::updateButton(int stars) {
     }
 }
 
-void DevRatePopupComplex::updateDiff(int stars) {
+void DevRatePopup::updateDiff(int stars) {
     auto *spriteCache = CCSpriteFrameCache::sharedSpriteFrameCache();
 
     static constexpr std::array diffVisuals {
@@ -538,67 +530,67 @@ void DevRatePopupComplex::updateDiff(int stars) {
     diffSprite->setDisplayFrame(spriteCache->spriteFrameByName(frame));
 }
 
-void DevRatePopupComplex::zeroSel(CCObject *) {
+void DevRatePopup::zeroSel(CCObject *) {
     stars = 0;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::oneSel(CCObject *) {
+void DevRatePopup::oneSel(CCObject *) {
     stars = 1;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::twoSel(CCObject *) {
+void DevRatePopup::twoSel(CCObject *) {
     stars = 2;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::threeSel(CCObject *) {
+void DevRatePopup::threeSel(CCObject *) {
     stars = 3;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::fourSel(CCObject *) {
+void DevRatePopup::fourSel(CCObject *) {
     stars = 4;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::fiveSel(CCObject *) {
+void DevRatePopup::fiveSel(CCObject *) {
     stars = 5;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::sixSel(CCObject *) {
+void DevRatePopup::sixSel(CCObject *) {
     stars = 6;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::sevenSel(CCObject *) {
+void DevRatePopup::sevenSel(CCObject *) {
     stars = 7;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::eightSel(CCObject *) {
+void DevRatePopup::eightSel(CCObject *) {
     stars = 8;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::nineSel(CCObject *) {
+void DevRatePopup::nineSel(CCObject *) {
     stars = 9;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
     updateDiff(stars);
 }
-void DevRatePopupComplex::tenSel(CCObject *) {
+void DevRatePopup::tenSel(CCObject *) {
     stars = 10;
     m_submitSpr->setColor({255, 255, 255});
     updateButton(stars);
