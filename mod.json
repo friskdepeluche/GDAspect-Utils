@@ -6,7 +6,7 @@
 		"mac": "2.2091",
 		"ios": "2.2091"
 	},
-	"id": "frisk-de-peluche.gdaspect-utils",
+	"id": "plushie-frisk.gdaspect-utils",
 	"name": "GDAspect Utils",
 	"version": "v1.0.0",
 	"developer": "Plushie Frisk",
@@ -30,8 +30,8 @@
 			"type": "title"
 		},
 		"show-debug": {
-			"name": "Imprimir respuestas.",
-			"description": "Imprime las respuestas del servidor en la consola.",
+			"name": "Print responses.",
+			"description": "Prints server responses on the console.",
 			"type": "bool",
 			"default": false
 		}
