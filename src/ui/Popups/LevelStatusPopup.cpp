@@ -41,15 +41,15 @@ bool LevelStatusPopup::init(int levelID) {
     m_infoBtn->setID("info-button"_spr);
     m_buttonMenu->addChildAtPosition(m_infoBtn, Anchor::TopRight, {-14.f, -14.f});
 
-    if(gdaspect::isUserAdmin()) {
-        auto m_adminStatsBtn = CCMenuItemSpriteExtra::create(
-            CCSprite::createWithSpriteFrameName("GJ_starBtnMod_001.png"),
-            this,
-            menu_selector(LevelStatusPopup::onModData)
-        );
-        m_adminStatsBtn->setID("admin-stats-button"_spr);
-        m_buttonMenu->addChildAtPosition(m_adminStatsBtn, Anchor::BottomLeft);
-    }   
+    
+    auto m_adminStatsBtn = CCMenuItemSpriteExtra::create(
+        CCSprite::createWithSpriteFrameName("GJ_starBtnMod_001.png"),
+        this,
+        menu_selector(LevelStatusPopup::onModData)
+    );
+    m_adminStatsBtn->setID("admin-stats-button"_spr);
+    m_buttonMenu->addChildAtPosition(m_adminStatsBtn, Anchor::BottomLeft);
+       
 
     m_packStatus = CCSprite::create("pack_status.png"_spr);
     m_packStatus->setScale(0.35f);

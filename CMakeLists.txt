@@ -22,7 +22,8 @@ add_library(${PROJECT_NAME} SHARED ${SOURCES}
     src/incl/gdaspect.cpp
     src/Hooks/SupportLayer.cpp
     src/ui/Popups/LevelStatusPopup.hpp
-    src/ui/Popups/LevelStatusPopup.cpp)
+    src/ui/Popups/LevelStatusPopup.cpp
+    src/Hooks/MenuLayer.cpp)
 
 if (NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable to point to Geode")

@@ -1,5 +1,6 @@
 #include "Geode/utils/general.hpp"
 #include "Geode/utils/string.hpp"
+#include <Geode/utils/base64.hpp>
 #include "Geode/utils/web.hpp"
 #include <Geode/Geode.hpp>
 #include <Geode/binding/GJAccountManager.hpp>
@@ -36,40 +37,38 @@ class $modify(AspectSupportLayer, SupportLayer) {
         
         m_fields->m_listener.spawn(
             req.post(endpoint),
-            [this, popupRef](web::WebResponse res) {
-                if(!res.ok()) {
-                    log::error("{}", res.code());
+            [this, popupRef](web::WebResponse response) {
+                if(!response.ok()) {
+                    log::error("{}", response.code());
                     if(popupRef) popupRef->showFailMessage("Server error!");
                     return;
                 }
                     if(!popupRef) return;
-                    if(!SettingsManager::disableDebugRes) log::info("Response: {}", res.code());
+                    if(!SettingsManager::disableDebugRes) log::info("response: {}", response.code());
 
                     // Yeah gdaspect will have an extra value for each role
 
-                    std::vector<std::string> resSplit = string::split(res.string().unwrapOr("Error!").c_str(), ":");
+                    std::vector<std::string> responseVector = string::split(response.string().unwrapOr("Error!").c_str(), ":");
 
-                    if(resSplit.size() != 2) {
+                    if(responseVector.size() < 4) {
                         if(popupRef) popupRef->showFailMessage("Incomplete response");
                         return;
                     }
 
-                    int gamePerms = numFromString<int>(resSplit[0]).unwrapOr(-1);
-                    int aspectRole = numFromString<int>(resSplit[1]).unwrapOr(-1);
+                    int badge = numFromString<int>(responseVector[0]).unwrapOr(-1);
+                    int roleID = numFromString<int>(responseVector[1]).unwrapOr(-1);
+                    std::string roleName = base64::decodeString(responseVector[3]).unwrapOr("");
+                    // Aquí deberían estar los permisos pero no se usan en este archivo
 
-                    if(gamePerms < 0 || aspectRole < 0) {
+                    if(badge < 1 || roleID > 6) {
                         if(popupRef) popupRef->showFailMessage("Failed. Nothing found.");
                         return;
                     }
 
-                    std::string roleName = gdaspect::getUserRoleName(aspectRole, false);
-
                     if(popupRef) popupRef->showSuccessMessage(fmt::format("Success! {} access granted.", roleName));
 
-                    if(aspectRole > 6) return;
-
-                    GameManager::sharedState()->m_hasRP = gamePerms;
-                    Mod::get()->setSavedValue<int>("User-Role", aspectRole);
+                    GameManager::sharedState()->m_hasRP = badge;
+                    Mod::get()->setSavedValue<std::string>("User-Role", response.string().unwrapOr(""));
             }
         );
     }

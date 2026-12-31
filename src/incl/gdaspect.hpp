@@ -8,14 +8,17 @@ namespace gdaspect {
 
     inline constexpr std::string_view DEFAULT_FAIL_MESSAGE = "Failed. Please try again later.";
 
-    std::string getUserRoleName(int roleID, bool startWithCase);
+    struct RoleData {
+        int m_id = 0;
+        std::string m_roleName = "";
 
-    // These functions cover
+        int m_badge = 0;
+        std::vector<std::string> m_permissions;
+    };
 
-    bool isUserDemonAdmin();
-    bool isUserHelper();
-    bool isUserAdmin();
-    bool isUserCoOwner();
-    bool isUserGPT();
-    bool isUserOwner();
+    std::optional<RoleData> getUserRoleData();
+
+    bool checkPermission(const std::string& permission); // this is kinda mainLib.php thing
+
+    void checkRoleUpdates(); // In case someone gets promoted. Executes only if the user had stored permissions
 }
